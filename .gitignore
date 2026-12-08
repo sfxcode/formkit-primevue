@@ -34,3 +34,4 @@ docs/.vitepress/cache
 docs/.vitepress/dist
 .claude
 .mcp.json
+.codegraph/
