@@ -8,6 +8,11 @@ export type RenamePrefix<T, From extends string, To extends string> = {
 
 export function renamePrefix<T extends object, From extends string, To extends string>(definitions: T, from: From, to: To): RenamePrefix<T, From, To> {
   return Object.fromEntries(
-    Object.entries(definitions).map(([key, definition]) => [key.startsWith(from) ? `${to}${key.slice(from.length)}` : key, definition]),
+    Object.entries(definitions).map(([key, definition]) => [
+      key.startsWith(from)
+        ? `${to}${key.slice(from.length)}`
+        : key,
+      definition,
+    ]),
   ) as RenamePrefix<T, From, To>
 }

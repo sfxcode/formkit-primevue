@@ -4,13 +4,33 @@ import { defineBuildConfig } from 'unbuild'
 
 export default defineBuildConfig({
   entries: [
-    { builder: 'mkdist', input: './src', pattern: ['**/*.vue'], loaders: ['vue'] },
-    { builder: 'mkdist', input: './src', pattern: ['**/*.ts'], format: 'cjs', loaders: ['js'] },
-    { builder: 'mkdist', input: './src', pattern: ['**/*.ts'], format: 'esm', loaders: ['js'] },
+    {
+      builder: 'mkdist',
+      input: './src',
+      pattern: ['**/*.vue'],
+      loaders: ['vue'],
+    },
+    {
+      builder: 'mkdist',
+      input: './src',
+      pattern: ['**/*.ts'],
+      format: 'cjs',
+      loaders: ['js'],
+    },
+    {
+      builder: 'mkdist',
+      input: './src',
+      pattern: ['**/*.ts'],
+      format: 'esm',
+      loaders: ['js'],
+    },
   ],
   hooks: {
     'mkdist:done': () => {
-      const compiledSass = sass.compile('./src/sass/formkit-primevue.scss', { style: 'compressed', loadPaths: ['./node_modules/'] })
+      const compiledSass = sass.compile('./src/sass/formkit-primevue.scss', {
+        style: 'compressed',
+        loadPaths: ['./node_modules/'],
+      })
 
       fs.writeFileSync(
         'dist/style.css',

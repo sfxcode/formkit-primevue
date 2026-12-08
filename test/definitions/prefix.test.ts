@@ -7,8 +7,41 @@ import { renamePrefix } from '../../src/definitions/prefix'
 import { addLabelPlugin, addPrimeAsteriskPlugin, createAutoAnimatePlugin } from '../../src/plugins'
 
 // The names that existed before the `form` prefix was added: all of them must stay registered, as they were.
-const ORIGINAL_INPUTS = ['primeAutoComplete', 'primeInputText', 'primeInputNumber', 'primeInputMask', 'primePassword', 'primeCheckbox', 'primeToggleSwitch', 'primeTextarea', 'primeSelect', 'primeMultiSelect', 'primeDatePicker', 'primeSlider', 'primeKnob', 'primeRating', 'primeRadioButton', 'primeColorPicker', 'primeToggleButton', 'primeListbox', 'primeSelectButton', 'primeCascadeSelect', 'primeTreeSelect', 'primeInputOtp', 'primeRepeater']
-const ORIGINAL_OUTPUTS = ['primeOutputText', 'primeOutputLink', 'primeOutputReference', 'primeOutputNumber', 'primeOutputDate', 'primeOutputBoolean', 'primeOutputDuration', 'primeOutputList']
+const ORIGINAL_INPUTS = [
+  'primeAutoComplete',
+  'primeInputText',
+  'primeInputNumber',
+  'primeInputMask',
+  'primePassword',
+  'primeCheckbox',
+  'primeToggleSwitch',
+  'primeTextarea',
+  'primeSelect',
+  'primeMultiSelect',
+  'primeDatePicker',
+  'primeSlider',
+  'primeKnob',
+  'primeRating',
+  'primeRadioButton',
+  'primeColorPicker',
+  'primeToggleButton',
+  'primeListbox',
+  'primeSelectButton',
+  'primeCascadeSelect',
+  'primeTreeSelect',
+  'primeInputOtp',
+  'primeRepeater',
+]
+const ORIGINAL_OUTPUTS = [
+  'primeOutputText',
+  'primeOutputLink',
+  'primeOutputReference',
+  'primeOutputNumber',
+  'primeOutputDate',
+  'primeOutputBoolean',
+  'primeOutputDuration',
+  'primeOutputList',
+]
 
 const toForm = (key: string): string => key.replace(/^prime/, 'form')
 const asRecord = (definitions: object): Record<string, unknown> => definitions as Record<string, unknown>
@@ -24,8 +57,14 @@ describe('form prefix aliases', () => {
   })
 
   it('contains the prime names and their form names, and nothing else', () => {
-    expect(Object.keys(primeInputs).sort()).toEqual([...ORIGINAL_INPUTS, ...ORIGINAL_INPUTS.map(toForm)].sort())
-    expect(Object.keys(primeOutputs).sort()).toEqual([...ORIGINAL_OUTPUTS, ...ORIGINAL_OUTPUTS.map(toForm)].sort())
+    expect(Object.keys(primeInputs).sort()).toEqual([
+      ...ORIGINAL_INPUTS,
+      ...ORIGINAL_INPUTS.map(toForm),
+    ].sort())
+    expect(Object.keys(primeOutputs).sort()).toEqual([
+      ...ORIGINAL_OUTPUTS,
+      ...ORIGINAL_OUTPUTS.map(toForm),
+    ].sort())
   })
 
   it('registers each form name with the same definition as its prime name', () => {
@@ -52,7 +91,10 @@ describe('form prefix aliases', () => {
   })
 
   it('does not overlap between inputs and outputs', () => {
-    const all = [...Object.keys(primeInputs), ...Object.keys(primeOutputs)]
+    const all = [
+      ...Object.keys(primeInputs),
+      ...Object.keys(primeOutputs),
+    ]
 
     expect(new Set(all).size).toBe(all.length)
   })
@@ -81,7 +123,10 @@ describe('renamePrefix', () => {
 describe('plugins with the form prefix', () => {
   function run(plugin: (node: any) => void, type: string): boolean {
     const on = vi.fn()
-    plugin({ props: { type }, on })
+    plugin({
+      props: { type },
+      on,
+    })
     return on.mock.calls.length > 0
   }
 
@@ -101,7 +146,14 @@ describe('plugins with the form prefix', () => {
   })
 
   it('leaves FormKit types and the application\'s own form types alone', () => {
-    for (const type of ['form', 'text', 'select', 'formAddress', 'formOutputUnknown', 'formInputTextExtra']) {
+    for (const type of [
+      'form',
+      'text',
+      'select',
+      'formAddress',
+      'formOutputUnknown',
+      'formInputTextExtra',
+    ]) {
       expect(run(addPrimeAsteriskPlugin, type)).toBe(false)
       expect(run(addLabelPlugin, type)).toBe(false)
     }
@@ -114,38 +166,69 @@ describe('createAutoAnimatePlugin targets', () => {
       type: 'input',
       props: {
         type,
-        definition: { type: 'input', schema: () => ({ if: '$slots.input', then: '$slots.input', else: { $el: 'div', meta: { section: 'input' }, attrs: {} } }) },
+        definition: {
+          type: 'input',
+          schema: () => ({
+            if: '$slots.input',
+            then: '$slots.input',
+            else: {
+              $el: 'div',
+              meta: { section: 'input' },
+              attrs: {},
+            },
+          }),
+        },
       },
-      plugins: [createAutoAnimatePlugin({}, targets)],
+      plugins: [
+        createAutoAnimatePlugin({}, targets),
+      ],
     })
     const schema = (node.props.definition!.schema as FormKitExtendableSchemaRoot)({}) as { else: { attrs?: Record<string, unknown> } }
     return schema.else.attrs?.['data-auto-animate'] !== undefined
   }
 
   it('applies a prime keyed entry to the prime and the form name', () => {
-    expect(markedFor('primeRepeater', { primeRepeater: ['input'] })).toBe(true)
-    expect(markedFor('formRepeater', { primeRepeater: ['input'] })).toBe(true)
+    expect(markedFor('primeRepeater', {
+      primeRepeater: ['input'],
+    })).toBe(true)
+    expect(markedFor('formRepeater', {
+      primeRepeater: ['input'],
+    })).toBe(true)
   })
 
   it('applies a form keyed entry to the prime and the form name', () => {
-    expect(markedFor('primeRepeater', { formRepeater: ['input'] })).toBe(true)
-    expect(markedFor('formRepeater', { formRepeater: ['input'] })).toBe(true)
+    expect(markedFor('primeRepeater', {
+      formRepeater: ['input'],
+    })).toBe(true)
+    expect(markedFor('formRepeater', {
+      formRepeater: ['input'],
+    })).toBe(true)
   })
 
   it('does not apply the entry of another input', () => {
-    expect(markedFor('formRepeater', { primeSelect: ['input'] })).toBe(false)
-    expect(markedFor('primeInputText', { primeRepeater: ['input'] })).toBe(false)
+    expect(markedFor('formRepeater', {
+      primeSelect: ['input'],
+    })).toBe(false)
+    expect(markedFor('primeInputText', {
+      primeRepeater: ['input'],
+    })).toBe(false)
   })
 
   it('does not treat FormKit\'s own form type as an alias', () => {
-    expect(markedFor('form', { form: ['input'] })).toBe(true)
-    expect(markedFor('form', { prime: ['input'] })).toBe(false)
+    expect(markedFor('form', {
+      form: ['input'],
+    })).toBe(true)
+    expect(markedFor('form', {
+      prime: ['input'],
+    })).toBe(false)
   })
 })
 
 describe('useInputEditor with the form prefix', () => {
   const { editorDataToSchema } = useInputEditor()
-  const options = [{ label: 'A', value: 'a' }]
+  const options = [
+    { label: 'A', value: 'a' },
+  ]
 
   it('treats a form name like its prime name, and keeps the name it was given', () => {
     const prime = editorDataToSchema({ _dollar_formkit: 'primeSelect', name: 'role', options })
@@ -158,7 +241,12 @@ describe('useInputEditor with the form prefix', () => {
   })
 
   it('converts the length of an OTP input to a number under the form name', () => {
-    const entry = { _dollar_formkit: 'formInputOtp', prime: [{ prime_key: 'length', prime_value: '6' }] }
+    const entry = {
+      _dollar_formkit: 'formInputOtp',
+      prime: [
+        { prime_key: 'length', prime_value: '6' },
+      ],
+    }
     const form = editorDataToSchema(entry)
     const prime = editorDataToSchema({ ...entry, _dollar_formkit: 'primeInputOtp' })
 

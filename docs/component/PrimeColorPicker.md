@@ -14,8 +14,21 @@ A FormKit wrapper for PrimeVue's ColorPicker component.
 <script setup>
 const schema = [
   { $formkit: 'primeColorPicker', label: 'Select Color', name: 'color' },
-  { $formkit: 'primeColorPicker', name: 'styled', label: 'Styled + Disabled', style: { background: 'gray' }, class: 'customClass', disabled: true },
-  { $formkit: 'primeColorPicker', name: 'inline', label: 'Inline - Format RGB', inline: true, format: 'rgb' },
+  {
+    $formkit: 'primeColorPicker',
+    name: 'styled',
+    label: 'Styled + Disabled',
+    style: { background: 'gray' },
+    class: 'customClass',
+    disabled: true
+  },
+  {
+    $formkit: 'primeColorPicker',
+    name: 'inline',
+    label: 'Inline - Format RGB',
+    inline: true,
+    format: 'rgb'
+  },
 ]
 const data = {}
 </script>

@@ -40,8 +40,18 @@ The `form` names are the same definitions, so both names behave identically. Use
 
 ```ts
 const schema = [
-  { $formkit: 'formInputText', name: 'name', label: 'Name', validation: 'required' },
-  { $formkit: 'formSelect', name: 'role', label: 'Role', options: [] },
+  {
+    $formkit: 'formInputText',
+    name: 'name',
+    label: 'Name',
+    validation: 'required'
+  },
+  {
+    $formkit: 'formSelect',
+    name: 'role',
+    label: 'Role',
+    options: []
+  },
 ]
 ```
 

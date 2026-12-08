@@ -21,7 +21,10 @@ const schema = [
     $formkit: 'formSelect',
     label: 'Role',
     name: 'role',
-    options: [{ label: 'Tank', value: 'tank' }, { label: 'Healer', value: 'healer' }],
+    options: [
+      { label: 'Tank', value: 'tank' },
+      { label: 'Healer', value: 'healer' },
+    ],
     optionLabel: 'label',
     optionValue: 'value',
   },
@@ -43,7 +46,12 @@ const schema = [
     alwaysDisplayInsertButton: true,
     newItem: { name: '', damage: '' },
     children: [
-      { $formkit: 'formInputText', label: 'Name', name: 'name', validation: 'required' },
+      {
+        $formkit: 'formInputText',
+        label: 'Name',
+        name: 'name',
+        validation: 'required',
+      },
       { $formkit: 'formInputText', label: 'Damage', name: 'damage' },
     ],
   },

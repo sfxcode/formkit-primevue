@@ -13,11 +13,38 @@ A FormKit wrapper for PrimeVue's ToggleSwitch component.
 ```vue
 <script setup>
 const schema = [
-  { $formkit: 'primeToggleSwitch', id: 'basic', name: 'basic', label: 'Basic' },
-  { $formkit: 'primeToggleSwitch', name: 'eu_citizen', id: 'eu', suffix: 'Are you a european citizen: ' },
-  { $formkit: 'primeToggleSwitch', name: 'confirmation', id: 'confirm', prefix: 'Are you sure ?', wrapperClass: 'flex items-center' },
-  { $formkit: 'primeToggleSwitch', name: 'readonly', label: 'readonly', readonly: true },
-  { $formkit: 'primeToggleSwitch', name: 'custom', label: 'custom values', trueValue: 'A', falseValue: 'B' },
+  {
+    $formkit: 'primeToggleSwitch',
+    id: 'basic',
+    name: 'basic',
+    label: 'Basic'
+  },
+  {
+    $formkit: 'primeToggleSwitch',
+    name: 'eu_citizen',
+    id: 'eu',
+    suffix: 'Are you a european citizen: '
+  },
+  {
+    $formkit: 'primeToggleSwitch',
+    name: 'confirmation',
+    id: 'confirm',
+    prefix: 'Are you sure ?',
+    wrapperClass: 'flex items-center'
+  },
+  {
+    $formkit: 'primeToggleSwitch',
+    name: 'readonly',
+    label: 'readonly',
+    readonly: true
+  },
+  {
+    $formkit: 'primeToggleSwitch',
+    name: 'custom',
+    label: 'custom values',
+    trueValue: 'A',
+    falseValue: 'B'
+  },
 ]
 const data = { readonly: true }
 </script>

@@ -86,9 +86,15 @@ export const formOutputs = renamePrefix(primeOutputDefinitions, 'prime', 'form')
 /**
  * Every input, under its `prime` name and its `form` name. Both names are the same definition.
  */
-export const primeInputs = { ...primeInputDefinitions, ...formInputs }
+export const primeInputs = {
+  ...primeInputDefinitions,
+  ...formInputs,
+}
 
 /**
  * Every output, under its `prime` name and its `form` name. Both names are the same definition.
  */
-export const primeOutputs = { ...primeOutputDefinitions, ...formOutputs }
+export const primeOutputs = {
+  ...primeOutputDefinitions,
+  ...formOutputs,
+}

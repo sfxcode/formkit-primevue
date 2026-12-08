@@ -41,7 +41,10 @@ export const install: UserModule = ({ app }) => {
     locales: { de, en },
     // Define the active locale
     locale: 'en',
-    inputs: { ...primeInputs, ...primeOutputs },
+    inputs: {
+      ...primeInputs,
+      ...primeOutputs,
+    },
     plugins: [
       createAutoAnimatePlugin(
         {

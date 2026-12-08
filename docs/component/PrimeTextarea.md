@@ -13,10 +13,35 @@ A FormKit wrapper for PrimeVue's Textarea component.
 ```vue
 <script setup>
 const schema = [
-  { $formkit: 'primeTextarea', id: 'basic', name: 'name', placeholder: 'Basic', label: 'Basic', help: 'Required.', validation: 'required' },
-  { $formkit: 'primeTextarea', name: 'name', label: '5 Rows', rows: 5, autoResize: true },
-  { $formkit: 'primeTextarea', name: 'name', placeholder: 'Styled', style: { background: 'gray' }, class: 'customClass' },
-  { $formkit: 'primeTextarea', name: 'name', placeholder: 'Read Only', readonly: true },
+  {
+    $formkit: 'primeTextarea',
+    id: 'basic',
+    name: 'name',
+    placeholder: 'Basic',
+    label: 'Basic',
+    help: 'Required.',
+    validation: 'required'
+  },
+  {
+    $formkit: 'primeTextarea',
+    name: 'name',
+    label: '5 Rows',
+    rows: 5,
+    autoResize: true
+  },
+  {
+    $formkit: 'primeTextarea',
+    name: 'name',
+    placeholder: 'Styled',
+    style: { background: 'gray' },
+    class: 'customClass'
+  },
+  {
+    $formkit: 'primeTextarea',
+    name: 'name',
+    placeholder: 'Read Only',
+    readonly: true
+  },
 ]
 const data = {}
 </script>

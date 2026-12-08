@@ -14,8 +14,21 @@ A FormKit wrapper for PrimeVue's Rating component.
 <script setup>
 const schema = [
   { $formkit: 'primeRating', label: 'Select Rating', name: 'rating' },
-  { $formkit: 'primeRating', label: 'Select Rating', name: 'ratingDisabled', value: 3, disabled: true },
-  { $formkit: 'primeRating', label: 'Select Rating', name: 'ratingCancel', value: 7, stars: 10, cancel: true },
+  {
+    $formkit: 'primeRating',
+    label: 'Select Rating',
+    name: 'ratingDisabled',
+    value: 3,
+    disabled: true
+  },
+  {
+    $formkit: 'primeRating',
+    label: 'Select Rating',
+    name: 'ratingCancel',
+    value: 7,
+    stars: 10,
+    cancel: true
+  },
 ]
 const data = {}
 </script>

@@ -29,7 +29,10 @@ export function useInputEditorSchema() {
     { label: 'Submit', value: 'submit' },
   ]
 
-  function editorSchema(inputOptions: any[] = primeInputOptions([...primeInputNames, ...primeOutputNames])) {
+  function editorSchema(inputOptions: any[] = primeInputOptions([
+    ...primeInputNames,
+    ...primeOutputNames,
+  ])) {
     return [
       {
         $formkit: 'primeSelect',

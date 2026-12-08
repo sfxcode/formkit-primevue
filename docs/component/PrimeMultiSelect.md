@@ -18,9 +18,37 @@ const options = [
   { label: 'Every day', value: 'daily' },
 ]
 const schema = [
-  { $formkit: 'primeMultiSelect', name: 'cookie_notice', label: 'Cookie notice MultiSelect', optionLabel: 'label', optionValue: 'value', options, help: 'Cookie notice frequency ?' },
-  { $formkit: 'primeMultiSelect', name: 'styled', label: 'Styled', style: { background: 'gray' }, class: 'customClass', optionLabel: 'label', optionValue: 'value', options, disabled: true },
-  { $formkit: 'primeMultiSelect', name: 'custom', label: 'With Multiple Select and Filter', filter: true, placeholder: 'Please select', optionLabel: 'label', optionValue: 'value', options, validation: 'required' },
+  {
+    $formkit: 'primeMultiSelect',
+    name: 'cookie_notice',
+    label: 'Cookie notice MultiSelect',
+    optionLabel: 'label',
+    optionValue: 'value',
+    options,
+    help: 'Cookie notice frequency ?'
+  },
+  {
+    $formkit: 'primeMultiSelect',
+    name: 'styled',
+    label: 'Styled',
+    style: { background: 'gray' },
+    class: 'customClass',
+    optionLabel: 'label',
+    optionValue: 'value',
+    options,
+    disabled: true
+  },
+  {
+    $formkit: 'primeMultiSelect',
+    name: 'custom',
+    label: 'With Multiple Select and Filter',
+    filter: true,
+    placeholder: 'Please select',
+    optionLabel: 'label',
+    optionValue: 'value',
+    options,
+    validation: 'required'
+  },
 ]
 const data = {}
 </script>

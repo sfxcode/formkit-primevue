@@ -1,9 +1,44 @@
 export function useInputEditor() {
-  const primeInputWithOptionNames = ['CascadeSelect', 'Listbox', 'MultiSelect', 'RadioButton', 'Select', 'SelectButton', 'TreeSelect']
+  const primeInputWithOptionNames = [
+    'CascadeSelect',
+    'Listbox',
+    'MultiSelect',
+    'RadioButton',
+    'Select',
+    'SelectButton',
+    'TreeSelect',
+  ]
 
-  const primeInputNames = [...primeInputWithOptionNames, 'AutoComplete', 'Checkbox', 'ColorPicker', 'DatePicker', 'Editor', 'InputMask', 'InputNumber', 'InputOtp', 'InputText', 'Knob', 'Password', 'Rating', 'Slider', 'Textarea', 'ToggleButton', 'ToggleSwitch'].sort()
+  const primeInputNames = [
+    ...primeInputWithOptionNames,
+    'AutoComplete',
+    'Checkbox',
+    'ColorPicker',
+    'DatePicker',
+    'Editor',
+    'InputMask',
+    'InputNumber',
+    'InputOtp',
+    'InputText',
+    'Knob',
+    'Password',
+    'Rating',
+    'Slider',
+    'Textarea',
+    'ToggleButton',
+    'ToggleSwitch',
+  ].sort()
 
-  const primeOutputNames = ['OutputBoolean', 'OutputDate', 'OutputDuration', 'OutputLink', 'OutputList', 'OutputNumber', 'OutputReference', 'OutputText']
+  const primeOutputNames = [
+    'OutputBoolean',
+    'OutputDate',
+    'OutputDuration',
+    'OutputLink',
+    'OutputList',
+    'OutputNumber',
+    'OutputReference',
+    'OutputText',
+  ]
 
   function editorDataToSchema(data: any): any {
     if (!data)
@@ -11,7 +46,9 @@ export function useInputEditor() {
 
     const formkitInput = data?._dollar_formkit
     // The `form` prefix names are aliases: look them up like the `prime` name, keep the node's own name in the result.
-    const lookupInput = typeof formkitInput === 'string' ? formkitInput.replace(/^form(?=[A-Z])/, 'prime') : formkitInput
+    const lookupInput = typeof formkitInput === 'string'
+      ? formkitInput.replace(/^form(?=[A-Z])/, 'prime')
+      : formkitInput
     let tempData: Record<string, any> = {}
 
     if (data.prime && Array.isArray(data.prime) && data.prime.length > 0) {
@@ -27,12 +64,20 @@ export function useInputEditor() {
           return [key, value] as [string, any]
         })
 
-      tempData = { ...Object.fromEntries(mapped) }
+      tempData = {
+        ...Object.fromEntries(mapped),
+      }
     }
 
-    const readonlyValue = data.readonly === true ? true : undefined
-    const disabledValue = data.disabled === true ? true : undefined
-    const preserveValue = data.preserve === true ? true : undefined
+    const readonlyValue = data.readonly === true
+      ? true
+      : undefined
+    const disabledValue = data.disabled === true
+      ? true
+      : undefined
+    const preserveValue = data.preserve === true
+      ? true
+      : undefined
 
     const defaultObject = {
       readonly: readonlyValue,
@@ -120,7 +165,9 @@ export function useInputEditor() {
 
     if (schema?.options && Array.isArray(schema.options)) {
       const options = schema.options.map((o: object) =>
-        o ? JSON.parse(JSON.stringify(o)) : {})
+        o
+          ? JSON.parse(JSON.stringify(o))
+          : {})
       return { ...schema, options }
     }
     else {
