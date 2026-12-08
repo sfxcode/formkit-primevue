@@ -1,3 +1,22 @@
+## v4.6.1
+
+[compare changes](https://github.com/sfxcode/formkit-primevue/compare/v4.6.0...v4.6.1)
+
+### 📖 Documentation
+
+- Add formkit-openvue and nuxt-ui-formkit alternatives ([b539edc6](https://github.com/sfxcode/formkit-primevue/commit/b539edc6))
+- Add initial documentation for formkit-primevue project memory ([78a31a74](https://github.com/sfxcode/formkit-primevue/commit/78a31a74))
+
+### 🏡 Chore
+
+- **release:** Update release script to use patch versioning ([7ed0e0e7](https://github.com/sfxcode/formkit-primevue/commit/7ed0e0e7))
+- Ignore .claude and .mcp.json ([8fcb47c3](https://github.com/sfxcode/formkit-primevue/commit/8fcb47c3))
+- Add .gitignore to exclude CodeGraph data files ([53695a50](https://github.com/sfxcode/formkit-primevue/commit/53695a50))
+
+### ❤️ Contributors
+
+- Sfxcode ([@sfxcode](https://github.com/sfxcode))
+
 ## v4.6.0
 
 [compare changes](https://github.com/sfxcode/formkit-primevue/compare/v4.5.0...v4.6.0)
